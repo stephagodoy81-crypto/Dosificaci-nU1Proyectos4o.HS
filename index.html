@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dosificación · Proyectos 4o. HS</title>
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e1d6;--a:#1d4ed8;--a2:#dbe7ff;--ok:#15803d;--warn:#b45309;--c1:#2563eb;--c2:#7c3aed;--c3:#059669;--c4:#d97706;--c5:#dc2626;--sh:0 1px 3px rgba(0,0,0,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161a;--card:#1e2128;--ink:#e8eaee;--mut:#9aa3b2;--line:#2e333d;--a:#8ab4ff;--a2:#23304d;--ok:#4ade80;--warn:#fbbf24;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14161a;--card:#1e2128;--ink:#e8eaee;--mut:#9aa3b2;--line:#2e333d;--a:#8ab4ff;--a2:#23304d;--ok:#4ade80;--warn:#fbbf24;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:980px;margin:0 auto;padding:16px}
+header{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--sh)}
+h1{margin:0 0 4px;font-size:1.7rem}.sub{color:var(--mut);font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{background:var(--a2);color:var(--a);border-radius:99px;padding:3px 11px;font-size:.82rem;font-weight:600}
+nav{display:flex;gap:6px;overflow-x:auto;margin:14px 0;padding-bottom:4px}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 13px;font:inherit;font-size:.9rem;cursor:pointer}
+nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+:root[data-theme="dark"] nav button.on{color:#14161a}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button.on{color:#14161a}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+h2{margin:0 0 8px;font-size:1.25rem}h3{margin:14px 0 6px;font-size:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.wk{border-left:5px solid var(--c);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:10px 12px;background:var(--card)}
+.wk b{display:block;font-size:.85rem;color:var(--mut)}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--a);width:0;transition:width .3s}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:.8rem;color:var(--mut)}
+input[type=number]{width:64px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.tot{font-size:1.5rem;font-weight:700}.ok{color:var(--ok)}.warn{color:var(--warn)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+ul{margin:4px 0 0;padding-left:20px}
+.tag{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:2px 8px;font-size:.82rem;margin:2px 3px 2px 0}
+.note{background:var(--a2);border-radius:10px;padding:10px 12px;font-size:.92rem}
+.tw{overflow-x:auto}
+button.sm{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:.85rem}
+</style></head><body><div class="w">
+<header>
+<h1>Dosificación</h1>
+<div class="sub"><span id="sb"></span> · Docente: <b>Stephany Godoy</b> · Colegio Montano</div>
+<div class="chips" style="align-items:center"><span id="gs"></span><span class="chip">Unidad 1</span><span class="chip">18 de enero – 5 de marzo</span><span class="chip">4 módulos · 25 pts c/u = 100 pts</span></div>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+</div>
+<script>
+var W6=[
+["S1","18–22 ene","Sociedad organizada, Estado y gobierno en Guatemala, instituciones democráticas","#2563eb"],
+["S2","25–29 ene","Valoración de la diversidad, la historia y sus ciencias auxiliares, edades históricas y áreas culturales","#2563eb"],
+["S3","1–5 feb","Primeras culturas: Egipto, Mesopotamia y Oriente Medio","#7c3aed"],
+["S4","8–12 feb","Fenicios, persas, hebreos, China antigua e India antigua","#7c3aed"],
+["S5","15–19 feb","Explora tus emociones, mapas, coordenadas y geografía de Europa","#059669"],
+["S6","22–26 feb","Relieve, ríos, clima, vegetación, fauna, población y problemas de Europa","#059669"],
+["S7","1–5 mar","Organismos internacionales, participación ciudadana, investigación científica y evaluación bimestral","#d97706"]];
+var M6=[
+{n:"Módulo 1",t:"Portafolio",c:"#2563eb",w:[0,1],
+comp:"Organiza y comunica información sobre la sociedad, el Estado guatemalteco y la historia con criterio propio.",
+log:"Explica la organización del Estado y sus instituciones democráticas, y sitúa las edades históricas y áreas culturales.",
+val:["Respeto","Responsabilidad","Honestidad"],bl:["Organización","Comunicación escrita","Autoevaluación"],bd:["Línea de tiempo","Organizadores gráficos","Uso de fuentes históricas"],
+it:[["Portada e índice",3],["Organizador gráfico: sociedad organizada y Estado de Guatemala",7],["Línea de tiempo de edades históricas",7],["Reflexión sobre la diversidad cultural",4],["Orden, presentación y puntualidad",4]],
+pm:[["Esquema de los poderes del Estado y sus instituciones democráticas",8],["Cuadro de ciencias auxiliares de la historia con ejemplos",7],["Mapa conceptual de áreas culturales",6],["Texto breve: por qué valoro la diversidad",4]]},
+{n:"Módulo 2",t:"Logros",c:"#7c3aed",w:[2,3],
+comp:"Compara las primeras civilizaciones y reconoce sus aportes a la humanidad.",
+log:"Identifica ubicación, características y aportes de Egipto, Mesopotamia, Oriente Medio, fenicios, persas, hebreos, China e India.",
+val:["Solidaridad","Excelencia","Perseverancia"],bl:["Pensamiento crítico","Concentración","Gestión del tiempo"],bd:["Lectura de mapas históricos","Cuadros comparativos","Síntesis de información"],
+it:[["Prueba corta: Egipto, Mesopotamia y Oriente Medio",6],["Prueba corta: fenicios, persas y hebreos",6],["Cuadro comparativo de civilizaciones antiguas",7],["Mapa de ubicación de las civilizaciones",6]],
+pm:[["Cuestionario guiado: Egipto, Mesopotamia y Oriente Medio",8],["Mapa con ubicación y aportes de las civilizaciones",7],["Cuadro comparativo de China e India antiguas",6],["Autoevaluación de logros",4]]},
+{n:"Módulo 3",t:"Proyectos",c:"#059669",w:[4,5],
+comp:"Investiga y representa la geografía de Europa y reconoce sus propias emociones al trabajar.",
+log:"Usa mapas y coordenadas, describe relieve, ríos, clima, vegetación, fauna y población de Europa, y analiza sus problemas.",
+val:["Responsabilidad","Creatividad","Respeto"],bl:["Manejo de emociones","Creatividad","Autonomía"],bd:["Ubicación con coordenadas","Elaboración de infografías","Interpretación de mapas"],
+it:[["Mapa de Europa con coordenadas geográficas",7],["Infografía o maqueta: relieve, ríos, clima y vegetación",8],["Informe sobre población y problemas de Europa",6],["Diario de emociones del proyecto",4]],
+pm:[["Mapa político y físico de Europa",8],["Infografía de clima, vegetación y fauna",7],["Propuesta de solución a un problema de Europa",6],["Reflexión sobre mis emociones al aprender",4]]},
+{n:"Módulo 4",t:"Trabajos de equipo",c:"#d97706",w:[6],
+comp:"Participa y colabora en equipo, y valora el papel de los organismos internacionales y la ciudadanía.",
+log:"Explica la función de los organismos internacionales, propone formas de participación ciudadana y aplica pasos de la investigación científica.",
+val:["Solidaridad","Responsabilidad","Honestidad"],bl:["Trabajo en equipo","Liderazgo","Comunicación oral"],bd:["Método de investigación","Elaboración de carteles","Exposición"],
+it:[["Rol y cooperación en el equipo",5],["Cartel de organismos internacionales",6],["Investigación científica en equipo",7],["Propuesta de participación ciudadana",3],["Evaluación bimestral",4]],
+pm:[["Investigación individual sobre un organismo internacional",9],["Propuesta escrita de participación ciudadana",8],["Mini informe científico con pasos de investigación",8]]}];
+var W2=[
+["S1–S2","18–29 ene","Objeto y utilidad de las Ciencias Sociales; antropología, sociología e historia; fenómenos sociales, objetividad y subjetividad, pensamiento lógico","#2563eb"],
+["S3–S4","1–12 feb","Investigación social: metodología, técnicas (observación, encuestas, entrevistas), análisis de fuentes y presentación de informes","#7c3aed"],
+["S5–S6","15–26 feb","Geografía física: sistemas naturales y sociales, organización espacial y política","#059669"],
+["S7–S8","1–5 mar","Regiones geográficas de América (Norte, Centro, Sur, Insular) y legislación ambiental","#d97706"]];
+var M2=[
+{n:"Módulo 1",t:"Portafolio",c:"#2563eb",w:[0],
+comp:"Explica qué estudian las Ciencias Sociales y distingue fenómenos sociales con pensamiento lógico.",
+log:"Describe el objeto y la utilidad de las Ciencias Sociales, diferencia antropología, sociología e historia, y reconoce lo objetivo y lo subjetivo.",
+val:["Respeto","Responsabilidad","Honestidad"],bl:["Organización","Pensamiento lógico","Autoevaluación"],bd:["Organizadores gráficos","Clasificación de fenómenos sociales","Redacción de síntesis"],
+it:[["Portada e índice",3],["Organizador gráfico: objeto y utilidad de las Ciencias Sociales (antropología, sociología, historia)",7],["Cuadro de fenómenos sociales: objetividad y subjetividad",7],["Ejercicios de pensamiento lógico",4],["Orden, presentación y puntualidad",4]],
+pm:[["Mapa conceptual de las Ciencias Sociales",8],["Ejemplos de fenómenos sociales de mi comunidad",7],["Cuadro comparativo objetivo y subjetivo",6],["Ejercicios de pensamiento lógico",4]]},
+{n:"Módulo 2",t:"Logros",c:"#7c3aed",w:[1],
+comp:"Aplica pasos y técnicas básicas de investigación social para obtener y analizar información.",
+log:"Utiliza observación, encuestas y entrevistas, analiza fuentes y presenta resultados en un informe.",
+val:["Honestidad","Perseverancia","Excelencia"],bl:["Pensamiento crítico","Comunicación oral","Gestión del tiempo"],bd:["Diseño de encuestas y entrevistas","Análisis de fuentes","Registro de observaciones"],
+it:[["Prueba corta: metodología y técnicas de investigación",8],["Práctica de observación con registro",5],["Diseño de una encuesta o entrevista",6],["Análisis de fuentes de información",6]],
+pm:[["Cuestionario guiado sobre metodología y técnicas",8],["Entrevista breve a un familiar o vecino",7],["Análisis de dos fuentes de información",6],["Mini informe con los resultados",4]]},
+{n:"Módulo 3",t:"Proyectos",c:"#059669",w:[2],
+comp:"Relaciona los sistemas naturales y sociales y representa la organización del espacio y del territorio.",
+log:"Explica cómo interactúan los sistemas naturales y sociales, y describe la organización espacial y política.",
+val:["Responsabilidad","Creatividad","Respeto"],bl:["Creatividad","Autonomía","Manejo del tiempo"],bd:["Interpretación de mapas","Elaboración de informes","Representación del espacio"],
+it:[["Informe de investigación social sobre un tema geográfico",9],["Maqueta o mapa de sistemas naturales y sociales",8],["Esquema de organización espacial y política",5],["Exposición del proyecto",3]],
+pm:[["Cuadro de sistemas naturales y sociales con ejemplos",8],["Mapa de la organización política",7],["Informe breve de un tema de geografía física",6],["Reflexión sobre mi aprendizaje",4]]},
+{n:"Módulo 4",t:"Trabajos de equipo",c:"#d97706",w:[3],
+comp:"Colabora en equipo para describir las regiones de América y proponer cuidado del ambiente.",
+log:"Ubica y caracteriza las regiones de América (Norte, Centro, Sur e Insular) y explica la legislación ambiental.",
+val:["Solidaridad","Responsabilidad","Honestidad"],bl:["Trabajo en equipo","Liderazgo","Comunicación oral"],bd:["Lectura de mapas","Elaboración de carteles","Exposición"],
+it:[["Rol y cooperación en el equipo",5],["Mapa mural de las regiones de América",7],["Cartel de legislación ambiental",6],["Exposición en equipo",3],["Evaluación bimestral",4]],
+pm:[["Mapa de las regiones de América (Norte, Centro, Sur, Insular)",9],["Resumen de la legislación ambiental y un compromiso personal",8],["Cuadro de rasgos de cada región",8]]}];
+var W4=[
+["S1–S2","18–29 ene","¿Qué es un proyecto? Objetivos de un proyecto","#2563eb"],
+["S3–S4","1–12 feb","Características de los proyectos; puntos clave de un proyecto","#7c3aed"],
+["S5–S6","15–26 feb","Ciclo de vida del proyecto; áreas de conocimiento de la gestión","#059669"],
+["S7–S8","1–5 mar","Gestor del proyecto: competencias y funciones; diagrama de flujo del proyecto (lista de control)","#d97706"]];
+var M4=[
+{n:"Módulo 1",t:"Portafolio",c:"#2563eb",w:[0],
+comp:"Define qué es un proyecto y formula objetivos claros para un proyecto sencillo.",
+log:"Explica el concepto de proyecto con ejemplos y redacta objetivos general y específicos.",
+val:["Responsabilidad","Honestidad","Respeto"],bl:["Organización","Comunicación escrita","Autoevaluación"],bd:["Redacción de objetivos","Organizadores gráficos","Identificación de proyectos"],
+it:[["Portada e índice",3],["Organizador gráfico: concepto de proyecto y ejemplos",7],["Objetivos general y específicos de un proyecto sencillo",8],["Reflexión personal sobre los proyectos",3],["Orden, presentación y puntualidad",4]],
+pm:[["Mapa conceptual: qué es un proyecto",8],["Redacción de objetivos de un proyecto de mi comunidad",9],["Cuadro de ejemplos y no ejemplos de proyectos",8]]},
+{n:"Módulo 2",t:"Logros",c:"#7c3aed",w:[1],
+comp:"Reconoce las características y los puntos clave que definen a un proyecto.",
+log:"Identifica las características de un proyecto y sus puntos clave, y los aplica al analizar un caso.",
+val:["Perseverancia","Excelencia","Honestidad"],bl:["Pensamiento crítico","Concentración","Gestión del tiempo"],bd:["Análisis de casos","Cuadros de síntesis","Identificación de puntos clave"],
+it:[["Prueba corta: características de los proyectos",8],["Cuadro de puntos clave de un proyecto",7],["Análisis de un caso de proyecto",6],["Autoevaluación de logros",4]],
+pm:[["Cuestionario guiado sobre características de un proyecto",8],["Cuadro de puntos clave aplicado a un proyecto propio",9],["Análisis de un caso breve",8]]},
+{n:"Módulo 3",t:"Proyectos",c:"#059669",w:[2],
+comp:"Relaciona las fases del ciclo de vida con las áreas de conocimiento de la gestión de proyectos.",
+log:"Describe las fases del ciclo de vida de un proyecto y las áreas de conocimiento de la gestión, y las aplica a un proyecto escolar.",
+val:["Responsabilidad","Creatividad","Respeto"],bl:["Planificación","Creatividad","Autonomía"],bd:["Esquemas de ciclo de vida","Planificación básica","Elaboración de informes"],
+it:[["Esquema del ciclo de vida del proyecto con sus fases",8],["Cuadro de áreas de conocimiento de la gestión",8],["Planificación sencilla de un proyecto escolar",6],["Exposición del proyecto",3]],
+pm:[["Línea del ciclo de vida de un proyecto escolar",9],["Cuadro de áreas de conocimiento con ejemplos",8],["Resumen del módulo con mis palabras",8]]},
+{n:"Módulo 4",t:"Trabajos de equipo",c:"#d97706",w:[3],
+comp:"Asume y describe el papel del gestor de proyectos y organiza el trabajo con una lista de control.",
+log:"Explica las competencias y funciones del gestor del proyecto y elabora un diagrama de flujo con lista de control.",
+val:["Solidaridad","Responsabilidad","Honestidad"],bl:["Trabajo en equipo","Liderazgo","Comunicación oral"],bd:["Diagramas de flujo","Listas de control","Exposición"],
+it:[["Rol y cooperación en el equipo",5],["Perfil del gestor: competencias y funciones",7],["Diagrama de flujo del proyecto con lista de control",7],["Exposición en equipo",3],["Evaluación bimestral",3]],
+pm:[["Cuadro de competencias y funciones del gestor",9],["Diagrama de flujo con lista de control individual",10],["Reflexión sobre qué significa liderar un proyecto",6]]}];
+var W,M,S,gk="4";var G={"6":{W:W6,M:M6},"2":{W:W2,M:M2},"4":{W:W4,M:M4}};var ST={"6":{sc:{},pm:{}},"2":{sc:{},pm:{}},"4":{sc:{},pm:{}}};W=G[gk].W;M=G[gk].M;S=ST[gk];
+function setG(k){gk=k;W=G[k].W;M=G[k].M;S=ST[k];tab="res";draw()}
+function drawG(){document.getElementById("sb").textContent=gk=="4"?"Proyectos":"Ciencias Sociales";document.getElementById("gs").innerHTML=[["4","Proyectos 4o. HS"]].map(function(x){return'<button class="sm" data-k="'+x[0]+'" style="'+(gk==x[0]?"background:var(--a);color:#fff;border-color:var(--a)":"")+'">'+x[1]+"</button>"}).join(" ")}
+var tab="res",nav=document.getElementById("nav"),main=document.getElementById("main");
+var tabs=[["res","Resumen"]].concat(M.map(function(m,i){return["m"+i,m.n]})).concat([["pm","Plan de mejora"]]);
+function sum(o,k,len){var s=0;for(var i=0;i<len;i++)s+=+(o[k+"_"+i]||0);return s}
+function mod(i){return sum(S.sc,i,M[i].it.length)}
+function pmv(i){return sum(S.pm,i,M[i].pm.length)}
+function fin(i){var a=mod(i);return a<=15?Math.max(a,pmv(i)):a}
+function tags(a){return a.map(function(x){return'<span class="tag">'+x+'</span>'}).join("")}
+function li(a){return"<ul>"+a.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul>"}
+function num(g,i,j,max){return'<input type="number" min="0" max="'+max+'" value="'+(S[g][i+"_"+j]||"")+'" data-g="'+g+'" data-i="'+i+'" data-j="'+j+'" data-max="'+max+'" aria-label="Puntos">'}
+function drawNav(){nav.innerHTML=tabs.map(function(t){return'<button class="'+(t[0]==tab?"on":"")+'" data-t="'+t[0]+'">'+t[1]+"</button>"}).join("")}
+function res(){var t=0;M.forEach(function(_,i){t+=fin(i)});
+var h='<div class="card"><h2>Calendario de la unidad · '+(gk=='6'?7:8)+' semanas</h2><div class="grid">'+W.map(function(w){return'<div class="wk" style="--c:'+w[3]+'"><b>'+w[0]+" · "+w[1]+"</b>"+w[2]+"</div>"}).join("")+"</div></div>";
+h+='<div class="card"><h2>Los 4 módulos</h2><div class="tw"><table><tr><th>Módulo</th><th>Semanas</th><th>Puntos</th><th>Mi nota</th></tr>'+M.map(function(m,i){return'<tr><td><b style="color:'+m.c+'">'+m.n+"</b> · "+m.t+"</td><td>"+m.w.map(function(x){return W[x][0]}).join("–")+"</td><td>25</td><td>"+fin(i)+"</td></tr>"}).join("")+'</table></div>';
+h+='<p>Nota de la unidad: <span class="tot '+(t>=60?"ok":"warn")+'">'+t+" / 100</span></p><div class=\"bar\"><i style=\"width:"+t+'%"></i></div>';
+h+='<p class="note">Cada módulo tiene su plan de mejora de 25 pts. Solo aplica si al finalizar el módulo el estudiante obtiene 15 pts o menos, y su nota reemplaza la del módulo.</p></div>';return h}
+function modv(i){var m=M[i];var h='<div class="card" style="border-top:5px solid '+m.c+'"><h2>'+m.n+": "+m.t+' · 25 pts</h2><div class="sub">'+m.w.map(function(x){return W[x][0]+" ("+W[x][1]+")"}).join(" y ")+"</div>";
+h+="<h3>Temas</h3>"+li(m.w.map(function(x){return"<b>"+W[x][0]+":</b> "+W[x][2]}));
+h+='<div class="two"><div><h3>Competencia</h3>'+m.comp+"</div><div><h3>Logro</h3>"+m.log+"</div></div>";
+h+='<div class="two"><div><h3>Valores Montano</h3>'+tags(m.val)+"<h3>Habilidades blandas</h3>"+tags(m.bl)+"</div><div><h3>Habilidades duras</h3>"+tags(m.bd)+"</div></div></div>";
+h+='<div class="card"><h2>Calificación del módulo</h2><div class="tw"><table><tr><th>Actividad</th><th>Valor</th><th>Obtenido</th></tr>'+m.it.map(function(x,j){return"<tr><td>"+x[0]+"</td><td>"+x[1]+"</td><td>"+num("sc",i,j,x[1])+"</td></tr>"}).join("")+"</table></div>";
+var a=mod(i);h+='<p>Total: <span class="tot" id="mt'+i+'">'+a+'</span> / 25 <span id="ms'+i+'"></span></p></div>';return h}
+function msg(i){var a=mod(i);return a<=15?'<span class="warn">Plan de mejora disponible</span>':'<span class="ok">Aprobado sin plan de mejora</span>'}
+function pmv_(){var h='<div class="card"><h2>Módulo 5 · Plan de mejora</h2><p class="note">Un trabajo con varias actividades por módulo, valor total 25 pts. Solo aplica si el módulo termina con 15 pts o menos; su nota reemplaza la del módulo.</p></div>';
+M.forEach(function(m,i){var a=mod(i);h+='<div class="card" style="border-top:5px solid '+m.c+'"><h2>'+m.n+": "+m.t+'</h2><div>Nota del módulo: <b>'+a+"</b> · "+msg(i)+"</div><div class=\"tw\"><table><tr><th>Actividad de mejora</th><th>Valor</th><th>Obtenido</th></tr>"+m.pm.map(function(x,j){return"<tr><td>"+x[0]+"</td><td>"+x[1]+"</td><td>"+num("pm",i,j,x[1])+"</td></tr>"}).join("")+'</table></div><p>Plan: <b id="pt'+i+'">'+pmv(i)+"</b> / 25 → nota final del módulo: <b id=\"pf"+i+'">'+fin(i)+"</b></p></div>"});return h}
+function draw(){drawG();drawNav();main.innerHTML=tab=="res"?res():tab=="pm"?pmv_():modv(+tab.slice(1));
+if(tab[0]=="m")document.getElementById("ms"+tab.slice(1)).innerHTML=msg(+tab.slice(1));scrollTo(0,0)}
+document.getElementById("gs").onclick=function(e){var k=e.target.getAttribute("data-k");if(k)setG(k)};
+nav.onclick=function(e){var t=e.target.getAttribute("data-t");if(t){tab=t;draw()}};
+main.oninput=function(e){var el=e.target;if(!el.dataset.g)return;var v=Math.max(0,Math.min(+el.dataset.max,+el.value||0));if(+el.value>+el.dataset.max)el.value=v;S[el.dataset.g][el.dataset.i+"_"+el.dataset.j]=v;var i=+el.dataset.i;
+if(tab[0]=="m"){document.getElementById("mt"+i).textContent=mod(i);document.getElementById("ms"+i).innerHTML=msg(i)}
+else{document.getElementById("pt"+i).textContent=pmv(i);document.getElementById("pf"+i).textContent=fin(i)}};
+draw();
+</script></body></html>
